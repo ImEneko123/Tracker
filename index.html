@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroTrack Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥑 MicroTrack Pro</h1>
+            <button onclick="clearAllData()" class="btn-danger">Esborrar tot el dia</button>
+        </header>
+
+        <div class="dashboard">
+            <div class="chart-container">
+                <canvas id="calChart"></canvas>
+            </div>
+            
+            <div class="macros-grid">
+                <div class="macro-card">
+                    <p>Proteïna (<span id="p-text">0</span>/150g)</p>
+                    <progress id="p-bar" value="0" max="150"></progress>
+                </div>
+                <div class="macro-card">
+                    <p>Carbs (<span id="c-text">0</span>/200g)</p>
+                    <progress id="c-bar" value="0" max="200"></progress>
+                </div>
+                <div class="macro-card">
+                    <p>Greixos (<span id="f-text">0</span>/70g)</p>
+                    <progress id="f-bar" value="0" max="70"></progress>
+                </div>
+            </div>
+        </div>
+
+        <section class="card">
+            <h3>Registrar Aliment</h3>
+            <form id="food-form" onsubmit="addEntry(event)">
+                <div class="input-grid">
+                    <input type="text" id="food-name" placeholder="Nom (ex: Poma)" required>
+                    <input type="number" id="food-cal" placeholder="Kcal totals" required min="0">
+                    <input type="number" id="food-p" placeholder="Proteïna (g)" min="0" value="0" step="0.1">
+                    <input type="number" id="food-c" placeholder="Carbs (g)" min="0" value="0" step="0.1">
+                    <input type="number" id="food-f" placeholder="Greixos (g)" min="0" value="0" step="0.1">
+                </div>
+                <button type="submit" class="btn-primary">Afegir al Diari</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3>Diari d'Avui</h3>
+            <ul id="food-list"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
